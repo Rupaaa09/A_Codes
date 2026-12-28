@@ -61,6 +61,22 @@
             font-family: 'Quicksand', sans-serif;
         }
 
+        .moon-orb {
+            display: block;
+            width: 5.5rem;
+            height: 5.5rem;
+            object-fit: cover;
+            clip-path: circle(42.4% at 50% 50%);
+            filter: sepia(0.12) saturate(0.9) brightness(1.05) contrast(1.08) drop-shadow(0 0 14px rgba(255, 215, 155, 0.75)) drop-shadow(0 0 32px rgba(255, 169, 100, 0.32));
+        }
+
+        @media (min-width: 640px) {
+            .moon-orb {
+                width: 6.5rem;
+                height: 6.5rem;
+            }
+        }
+
         /* Starfield */
         .star {
             position: fixed;
@@ -622,9 +638,14 @@
 
         <!-- HERO SECTION -->
         <section class="w-full max-w-6xl mx-auto px-4 pt-14 sm:pt-20 pb-8 flex flex-col items-center text-center">
-            <!-- Soft Glowing Moon -->
-            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-br from-amber-100 via-roseGold to-amberGlow opacity-85 shadow-[0_0_55px_rgba(255,198,130,0.6)] mb-5 animate-pulse"
-                style="animation-duration: 5s;"></div>
+            <figure class="mb-5 flex flex-col items-center">
+                <img class="moon-orb" src="moon.jpg" width="1280" height="1280"
+                    alt="Detailed full Moon visualization by NASA/Goddard Space Flight Center" decoding="async">
+                <figcaption class="mt-1 text-[9px] tracking-[0.12em] text-amber-100/45">
+                    <a href="https://images.nasa.gov/details/GSFC_20171208_Archive_e000868" target="_blank"
+                        rel="noopener noreferrer">Moon imagery: NASA/Goddard</a>
+                </figcaption>
+            </figure>
 
             <h1
                 class="font-script text-5xl sm:text-7xl md:text-8xl text-transparent bg-clip-text bg-gradient-to-r from-roseGold via-pink-200 to-blush drop-shadow-[0_4px_20px_rgba(255,133,162,0.35)] mb-3">
