@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Mera Jaanu ❤️ | From Shona</title>
+    <!-- Google Fonts: Romantic & Clean Pairing -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Quicksand:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        script: ['"Dancing Script"', 'cursive'],
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Quicksand"', 'sans-serif'],
+                    },
+                    colors: {
+                        midnight: '#0b0e1f',
+                        twilight: '#1a1635',
+                        roseGold: '#f2b8a2',
+                        blush: '#ff85a2',
+                        amberGlow: '#ffb347',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Animations & Atmospheric Styling */
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: linear-gradient(180deg, #070914 0%, #13112b 45%, #2a183b 78%, #47213e 100%);
+            color: #fff5f7;
+            overflow-x: hidden;
+            min-height: 100vh;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        /* Starfield */
+        .star {
+            position: fixed;
+            background: #fff;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: twinkle var(--duration, 3s) infinite ease-in-out alternate;
+            opacity: var(--opacity, 0.7);
+            z-index: 0;
+        }
+
+        @keyframes twinkle {
+            0% {
+                opacity: 0.2;
+                transform: scale(0.8);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1.25);
+            }
+        }
+
+        /* Moving Road & Parallax City */
+        .road-container {
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+        }
+
+        .road-stripes {
+            animation: moveRoad 1.2s linear infinite;
+        }
+
+        .road-stripes.fast {
+            animation-duration: 0.35s;
+        }
+
+        @keyframes moveRoad {
+            from {
+                transform: translateX(0);
+            }
+
+            to {
+                transform: translateX(-160px);
+            }
+        }
+
+        .city-layer-slow {
+            animation: moveCity 32s linear infinite;
+        }
+
+        .city-layer-slow.fast {
+            animation-duration: 12s;
+        }
+
+        @keyframes moveCity {
+            from {
+                transform: translateX(0);
+            }
+
+            to {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* Bike Wheel Rotation & Suspension Bounce */
+        .wheel-spin {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: spin 1.6s linear infinite;
+        }
+
+        .wheel-spin.revving {
+            animation-duration: 0.28s;
+        }
+
+        @keyframes spin {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .bike-chassis {
+            animation: idleBounce 2.2s ease-in-out infinite;
+        }
+
+        .bike-chassis.revving {
+            animation: revVibrate 0.08s linear infinite;
+        }
+
+        @keyframes idleBounce {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-2.5px);
+            }
+        }
+
+        @keyframes revVibrate {
+            0% {
+                transform: translate(0, 0) rotate(-0.3deg);
+            }
+
+            25% {
+                transform: translate(1px, -2px) rotate(0.4deg);
+            }
+
+            50% {
+                transform: translate(-1px, 1px) rotate(-0.2deg);
+            }
+
+            75% {
+                transform: translate(1px, 1px) rotate(0.2deg);
+            }
+
+            100% {
+                transform: translate(0, -1px) rotate(0deg);
+            }
+        }
+
+        /* Headlight Beam Flare */
+        .headlight-beam {
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            transform-origin: 608px 186px;
+        }
+
+        .headlight-beam.flare {
+            opacity: 0.95;
+            transform: scale(1.18, 1.15);
+        }
+
+        /* Couple Animations (Hair, Flowing Dupatta/Scarf & Lean-In Kiss) */
+        .flowing-scarf {
+            transform-box: fill-box;
+            transform-origin: right center;
+            animation: scarfFlutter 0.48s ease-in-out infinite alternate;
+        }
+
+        .flowing-hair {
+            transform-box: fill-box;
+            transform-origin: right top;
+            animation: hairWave 0.65s ease-in-out infinite alternate;
+        }
+
+        @keyframes scarfFlutter {
+            0% {
+                transform: rotate(-4deg) scaleX(0.95);
+            }
+
+            100% {
+                transform: rotate(6deg) scaleX(1.07);
+            }
+        }
+
+        @keyframes hairWave {
+            0% {
+                transform: rotate(-3deg) scaleX(0.97);
+            }
+
+            100% {
+                transform: rotate(5deg) scaleX(1.05);
+            }
+        }
+
+        #shonaRider {
+            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+            transform-box: fill-box;
+            transform-origin: bottom right;
+        }
+
+        #shonaRider.hold-tight {
+            transform: translate(14px, 3px) rotate(6deg);
+        }
+
+        /* Subtle Ambient Drifting Hearts behind the Couple */
+        .drift-heart {
+            animation: driftUp 3.2s ease-in-out infinite;
+            transform-box: fill-box;
+            transform-origin: center;
+        }
+
+        .drift-heart-delay {
+            animation-delay: 1.5s;
+        }
+
+        @keyframes driftUp {
+            0% {
+                transform: translate(0, 0) scale(0.7);
+                opacity: 0;
+            }
+
+            25% {
+                opacity: 0.85;
+            }
+
+            100% {
+                transform: translate(-42px, -34px) scale(1.15);
+                opacity: 0;
+            }
+        }
+
+        /* Exhaust / Heart / Kiss Particles */
+        .particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 50;
+            will-change: transform, opacity;
+        }
+
+        /* Glassmorphism Cards */
+        .glass-card {
+            background: rgba(255, 240, 245, 0.06);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 192, 203, 0.18);
+            box-shadow: 0 12px 38px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: rgba(255, 133, 162, 0.55);
+            box-shadow: 0 20px 45px rgba(255, 105, 145, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+        }
+
+        /* Heartbeat */
+        .heartbeat {
+            animation: beat 1.3s ease-in-out infinite;
+        }
+
+        @keyframes beat {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            14% {
+                transform: scale(1.18);
+            }
+
+            28% {
+                transform: scale(1);
+            }
+
+            42% {
+                transform: scale(1.14);
+            }
+
+            70% {
+                transform: scale(1);
+            }
+        }
+
+        /* Glowing Button */
+        .glow-btn {
+            background: linear-gradient(135deg, #ff7597 0%, #ff9966 100%);
+            box-shadow: 0 0 25px rgba(255, 117, 151, 0.45);
+            transition: all 0.3s ease;
+        }
+
+        .glow-btn:hover {
+            box-shadow: 0 0 38px rgba(255, 117, 151, 0.75);
+            transform: translateY(-2px) scale(1.03);
+        }
+
+        .glow-btn:active {
+            transform: scale(0.97);
+        }
+
+        /* Letter Reveal Animation */
+        .letter-reveal {
+            animation: popIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes popIn {
+            0% {
+                opacity: 0;
+                transform: translateY(28px) scale(0.94);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Typewriter Cursor */
+        .cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1.1em;
+            background-color: #f2b8a2;
+            margin-left: 3px;
+            vertical-align: middle;
+            animation: blinkCursor 0.8s infinite;
+        }
+
+        @keyframes blinkCursor {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0;
+            }
+        }
+
+        /* Landing Gate Overlay */
+        #landingGate {
+            background: radial-gradient(circle at 50% 42%, #2c1840 0%, #121029 55%, #070914 100%);
+            transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        #landingGate.opened {
+            opacity: 0;
+            transform: scale(1.08);
+            pointer-events: none;
+        }
+
+        /* Pulsing Heart Gate Button */
+        .heart-gate-btn {
+            animation: gatePulse 1.8s ease-in-out infinite;
+            filter: drop-shadow(0 0 28px rgba(255, 77, 121, 0.75));
+            transition: transform 0.25s ease;
+        }
+
+        .heart-gate-btn:hover {
+            transform: scale(1.12);
+            filter: drop-shadow(0 0 42px rgba(255, 133, 162, 0.95));
+        }
+
+        @keyframes gatePulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.09);
+            }
+        }
+
+        /* Floating Cute Stickers */
+        .float-slow {
+            animation: floatY 3.4s ease-in-out infinite;
+        }
+
+        .float-delay-1 {
+            animation-delay: 0.4s;
+        }
+
+        .float-delay-2 {
+            animation-delay: 0.9s;
+        }
+
+        .float-delay-3 {
+            animation-delay: 1.4s;
+        }
+
+        .float-delay-4 {
+            animation-delay: 1.9s;
+        }
+
+        .float-delay-5 {
+            animation-delay: 2.3s;
+        }
+
+        @keyframes floatY {
+
+            0%,
+            100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-9px) rotate(4deg);
+            }
+        }
+
+        /* Soft Kiss Float & Spin */
+        .kiss-float {
+            animation: kissWiggle 2.8s ease-in-out infinite;
+        }
+
+        @keyframes kissWiggle {
+
+            0%,
+            100% {
+                transform: scale(1) rotate(-6deg);
+            }
+
+            50% {
+                transform: scale(1.18) rotate(8deg);
+            }
+        }
+
+        /* Subtle Bike Sway */
+        .bike-sway {
+            animation: bikeSway 2.4s ease-in-out infinite;
+        }
+
+        @keyframes bikeSway {
+
+            0%,
+            100% {
+                transform: translateX(0px);
+            }
+
+            50% {
+                transform: translateX(5px);
+            }
+        }
+
+        /* Compact Audio Corner Pill Animations */
+        @keyframes spinVinyl {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .vinyl-spin {
+            animation: spinVinyl 4s linear infinite;
+            animation-play-state: paused;
+        }
+
+        .vinyl-spin.active {
+            animation-play-state: running;
+        }
+
+        @keyframes eqBounce {
+
+            0%,
+            100% {
+                transform: scaleY(0.35);
+            }
+
+            50% {
+                transform: scaleY(1);
+            }
+        }
+
+        .eq-bar {
+            width: 3px;
+            height: 12px;
+            border-radius: 999px;
+            background: linear-gradient(180deg, #ffb3c6 0%, #ff4d79 100%);
+            transform-origin: bottom;
+            transform: scaleY(0.35);
+            transition: transform 0.25s ease;
+        }
+
+        .eq-bars.active .eq-bar:nth-child(1) {
+            animation: eqBounce 0.7s ease-in-out infinite;
+        }
+
+        .eq-bars.active .eq-bar:nth-child(2) {
+            animation: eqBounce 0.55s ease-in-out infinite 0.15s;
+        }
+
+        .eq-bars.active .eq-bar:nth-child(3) {
+            animation: eqBounce 0.8s ease-in-out infinite 0.3s;
+        }
+    </style>
+</head>
+
+<body class="relative selection:bg-blush/30 selection:text-white overflow-hidden">
+
+    <!-- FULL-SCREEN ROMANTIC LANDING GATE ("Click to Open") -->
+    <div id="landingGate" class="fixed inset-0 z-[100] flex flex-col items-center justify-center px-6 text-center">
+        <!-- Soft Ambient Glow -->
+        <div class="absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-blush/20 blur-3xl pointer-events-none"></div>
+
+        <p class="font-serif italic text-roseGold/90 text-sm sm:text-base tracking-widest uppercase mb-3 relative z-10">
+            A Secret Surprise Waiting For You
+        </p>
+
+        <h1
+            class="font-script text-5xl sm:text-7xl text-transparent bg-clip-text bg-gradient-to-r from-roseGold via-pink-200 to-blush mb-4 relative z-10 drop-shadow-[0_4px_20px_rgba(255,133,162,0.4)]">
+            Hey Mera Jaanu...
+        </h1>
+
+        <p class="text-pink-100/80 text-base sm:text-lg max-w-md mb-10 relative z-10">
+            Look what <span class="text-roseGold font-semibold">Shona</span> made for you...
+        </p>
+
+        <!-- Glowing Pulsing Heart Button -->
+        <button id="openSiteBtn" class="heart-gate-btn relative z-10 cursor-pointer focus:outline-none group"
+            aria-label="Click to Open, Mera Jaanu">
+            <svg viewBox="0 0 120 110" class="w-28 h-28 sm:w-36 sm:h-36">
+                <defs>
+                    <linearGradient id="gateHeartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#ff85a2" />
+                        <stop offset="50%" stop-color="#ff3366" />
+                        <stop offset="100%" stop-color="#b81d47" />
+                    </linearGradient>
+                </defs>
+                <path
+                    d="M60 100 C60 100 10 68 10 34 C10 17 23 6 38 6 C47 6 55 11 60 19 C65 11 73 6 82 6 C97 6 110 17 110 34 C110 68 60 100 60 100 Z"
+                    fill="url(#gateHeartGrad)" stroke="#ffd6e0" stroke-width="2.5" />
+                <text x="60" y="54" text-anchor="middle" fill="#fff" font-family="Quicksand, sans-serif"
+                    font-weight="700" font-size="14">OPEN</text>
+                <text x="60" y="70" text-anchor="middle" fill="#ffe4ec" font-family="Quicksand, sans-serif"
+                    font-weight="600" font-size="10">❤️ ME ❤️</text>
+            </svg>
+        </button>
+
+        <p class="mt-8 text-xs sm:text-sm text-pink-200/75 font-semibold tracking-wide animate-pulse relative z-10">
+            Click to Open, Mera Jaanu ❤️
+        </p>
+    </div>
+
+    <!-- Background Twinkling Stars Container -->
+    <div id="starfield" aria-hidden="true"></div>
+
+    <!-- Full-Song Local Audio Element (Save your uploaded file as ehsaas.mp3 next to index.html) -->
+    <audio id="ehsaasAudio" src="ehsaas.mp3" loop preload="auto"></audio>
+
+    <!-- Compact Glassmorphic Corner Play/Pause Pill ("Ehsaas") -->
+    <div class="fixed bottom-5 right-5 z-[999] flex flex-col items-end">
+        <button id="musicPillBtn" type="button" aria-label="Play or pause Ehsaas" aria-pressed="false"
+            class="flex items-center gap-2.5 pl-2 pr-3.5 py-2 rounded-full bg-[#140e1e]/85 backdrop-blur-xl border border-blush/45 shadow-[0_8px_30px_rgba(0,0,0,0.5)] hover:border-blush/80 hover:scale-[1.03] active:scale-95 transition cursor-pointer">
+            <!-- Circular Rose-Gradient Play / Pause Button -->
+            <span
+                class="w-9 h-9 rounded-full bg-gradient-to-br from-[#ff7597] to-[#ff2a6d] flex items-center justify-center text-white text-xs shadow-[0_0_16px_rgba(255,77,121,0.55)]">
+                <span id="pillIcon">▶</span>
+            </span>
+            <!-- Spinning Vinyl Icon -->
+            <span id="vinylIcon" class="vinyl-spin text-base leading-none select-none" aria-hidden="true">💿</span>
+            <!-- Track Label -->
+            <span class="text-xs font-bold text-pink-50 tracking-wide">Ehsaas</span>
+            <!-- Mini Equalizer Bars -->
+            <span id="eqBars" class="eq-bars flex items-end gap-[2.5px] h-3 ml-0.5" aria-hidden="true">
+                <span class="eq-bar"></span>
+                <span class="eq-bar"></span>
+                <span class="eq-bar"></span>
+            </span>
+        </button>
+    </div>
+
+    <!-- Main Content Wrapper -->
+    <main class="relative z-10 flex flex-col items-center">
+
+        <!-- HERO SECTION -->
+        <section class="w-full max-w-6xl mx-auto px-4 pt-14 sm:pt-20 pb-8 flex flex-col items-center text-center">
+            <!-- Soft Glowing Moon -->
+            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-br from-amber-100 via-roseGold to-amberGlow opacity-85 shadow-[0_0_55px_rgba(255,198,130,0.6)] mb-5 animate-pulse"
+                style="animation-duration: 5s;"></div>
+
+            <h1
+                class="font-script text-5xl sm:text-7xl md:text-8xl text-transparent bg-clip-text bg-gradient-to-r from-roseGold via-pink-200 to-blush drop-shadow-[0_4px_20px_rgba(255,133,162,0.35)] mb-3">
+                Hey Mera Jaanu...💖
+            </h1>
+
+            <p class="font-serif italic text-lg sm:text-2xl text-pink-100/90 min-h-[2.2rem] max-w-2xl mb-6">
+                <span id="typewriter"></span><span class="cursor"></span>
+            </p>
+
+            <!-- Interactive Realistic Motorcycle Scene -->
+            <div
+                class="w-full max-w-4xl rounded-3xl overflow-hidden border border-white/15 shadow-[0_20px_60px_rgba(0,0,0,0.55)] bg-gradient-to-b from-[#0e122b] via-[#21183c] to-[#3f1f3c] relative">
+
+                <!-- Parallax City / Hills + Moving Road + Realistic Streetfighter Bike SVG -->
+                <svg id="sceneSvg" viewBox="0 0 800 360" class="w-full h-auto block select-none"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <!-- Sky Glow -->
+                        <radialGradient id="skyGlow" cx="65%" cy="35%" r="60%">
+                            <stop offset="0%" stop-color="#ff85a2" stop-opacity="0.22" />
+                            <stop offset="55%" stop-color="#4e2a5c" stop-opacity="0.15" />
+                            <stop offset="100%" stop-color="#0e122b" stop-opacity="0" />
+                        </radialGradient>
+
+                        <!-- Metallic Fuel Tank Gradient (Glossy Midnight Red-Rose) -->
+                        <linearGradient id="tankGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#ff4d79" />
+                            <stop offset="32%" stop-color="#b81d47" />
+                            <stop offset="75%" stop-color="#4a091f" />
+                            <stop offset="100%" stop-color="#1e040d" />
+                        </linearGradient>
+
+                        <!-- Metallic Silver / Chrome Gradient -->
+                        <linearGradient id="chromeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#f8fafc" />
+                            <stop offset="35%" stop-color="#cbd5e1" />
+                            <stop offset="70%" stop-color="#64748b" />
+                            <stop offset="100%" stop-color="#334155" />
+                        </linearGradient>
+
+                        <!-- Gold Inverted Fork Gradient -->
+                        <linearGradient id="goldFork" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#855814" />
+                            <stop offset="40%" stop-color="#f7d07a" />
+                            <stop offset="70%" stop-color="#c9932c" />
+                            <stop offset="100%" stop-color="#5e3c09" />
+                        </linearGradient>
+
+                        <!-- Matte Carbon / Engine Block Gradient -->
+                        <linearGradient id="engineGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#475569" />
+                            <stop offset="50%" stop-color="#1e293b" />
+                            <stop offset="100%" stop-color="#090d16" />
+                        </linearGradient>
+
+                        <!-- Rubber Tire Gradient -->
+                        <radialGradient id="tireGrad" cx="50%" cy="50%" r="50%">
+                            <stop offset="72%" stop-color="#0f1117" />
+                            <stop offset="86%" stop-color="#1f2430" />
+                            <stop offset="100%" stop-color="#07080b" />
+                        </radialGradient>
+
+                        <!-- Headlight Beam Gradient -->
+                        <linearGradient id="beamGrad" x1="0%" y1="50%" x2="100%" y2="50%">
+                            <stop offset="0%" stop-color="#fffbeb" stop-opacity="0.72" />
+                            <stop offset="35%" stop-color="#fde68a" stop-opacity="0.32" />
+                            <stop offset="100%" stop-color="#fde68a" stop-opacity="0" />
+                        </linearGradient>
+
+                        <!-- Brake Disc Gradient -->
+                        <linearGradient id="discGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#e2e8f0" />
+                            <stop offset="50%" stop-color="#94a3b8" />
+                            <stop offset="100%" stop-color="#475569" />
+                        </linearGradient>
+
+                        <!-- Road Gradient -->
+                        <linearGradient id="roadGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#1f1d2e" />
+                            <stop offset="100%" stop-color="#0d0c14" />
+                        </linearGradient>
+
+                        <!-- Couple Apparel Gradients -->
+                        <linearGradient id="jacketGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#334155" />
+                            <stop offset="55%" stop-color="#1e293b" />
+                            <stop offset="100%" stop-color="#090d16" />
+                        </linearGradient>
+
+                        <linearGradient id="shonaTopGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#ff85a2" />
+                            <stop offset="55%" stop-color="#e11d48" />
+                            <stop offset="100%" stop-color="#881337" />
+                        </linearGradient>
+
+                        <linearGradient id="dupattaGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#ff85a2" stop-opacity="0.2" />
+                            <stop offset="55%" stop-color="#fda4af" stop-opacity="0.9" />
+                            <stop offset="100%" stop-color="#ff4d79" stop-opacity="0.95" />
+                        </linearGradient>
+
+                        <linearGradient id="visorGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#7dd3fc" />
+                            <stop offset="60%" stop-color="#1e3a8a" />
+                            <stop offset="100%" stop-color="#0f172a" />
+                        </linearGradient>
+
+                        <!-- Glowing Exhaust Tip -->
+                        <radialGradient id="taillightGlow" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#ff2a5f" stop-opacity="0.9" />
+                            <stop offset="100%" stop-color="#ff2a5f" stop-opacity="0" />
+                        </radialGradient>
+                    </defs>
+
+                    <!-- Sky Glow -->
+                    <rect width="800" height="360" fill="url(#skyGlow)" />
+
+                    <!-- Parallax Distant Hills & City Silhouette -->
+                    <g id="cityLayer" class="city-layer-slow" opacity="0.55">
+                        <!-- Repeat pattern twice for seamless scroll -->
+                        <path
+                            d="M0,295 L0,255 L45,255 L45,220 L75,220 L75,255 L110,255 L110,205 L145,205 L145,240 L185,240 L185,215 L220,215 L220,260 L265,260 L265,195 L305,195 L305,245 L350,245 L350,225 L395,225 L395,250 L440,250 L440,210 L480,210 L480,255 L525,255 L525,200 L560,200 L560,240 L605,240 L605,220 L650,220 L650,255 L700,255 L700,215 L745,215 L745,250 L800,250 L800,295 Z"
+                            fill="#17122b" />
+                        <!-- Warm tiny city windows -->
+                        <g fill="#ffb347" opacity="0.55">
+                            <rect x="52" y="230" width="5" height="6" rx="1" />
+                            <rect x="62" y="230" width="5" height="6" rx="1" />
+                            <rect x="118" y="216" width="6" height="6" rx="1" />
+                            <rect x="130" y="226" width="6" height="6" rx="1" />
+                            <rect x="275" y="208" width="6" height="7" rx="1" />
+                            <rect x="288" y="220" width="6" height="7" rx="1" />
+                            <rect x="448" y="222" width="5" height="6" rx="1" />
+                            <rect x="534" y="214" width="6" height="6" rx="1" />
+                            <rect x="712" y="228" width="5" height="6" rx="1" />
+                        </g>
+                        <!-- Second half for seamless loop -->
+                        <g transform="translate(800, 0)">
+                            <path
+                                d="M0,295 L0,255 L45,255 L45,220 L75,220 L75,255 L110,255 L110,205 L145,205 L145,240 L185,240 L185,215 L220,215 L220,260 L265,260 L265,195 L305,195 L305,245 L350,245 L350,225 L395,225 L395,250 L440,250 L440,210 L480,210 L480,255 L525,255 L525,200 L560,200 L560,240 L605,240 L605,220 L650,220 L650,255 L700,255 L700,215 L745,215 L745,250 L800,250 L800,295 Z"
+                                fill="#17122b" />
+                            <g fill="#ffb347" opacity="0.55">
+                                <rect x="52" y="230" width="5" height="6" rx="1" />
+                                <rect x="62" y="230" width="5" height="6" rx="1" />
+                                <rect x="118" y="216" width="6" height="6" rx="1" />
+                                <rect x="275" y="208" width="6" height="7" rx="1" />
+                                <rect x="534" y="214" width="6" height="6" rx="1" />
+                            </g>
+                        </g>
+                    </g>
+
+                    <!-- Road Surface -->
+                    <rect x="0" y="295" width="800" height="65" fill="url(#roadGrad)" />
+                    <line x1="0" y1="295" x2="800" y2="295" stroke="#ff85a2" stroke-opacity="0.25" stroke-width="2" />
+
+                    <!-- Moving Dashed Lane Markings -->
+                    <g id="roadStripes" class="road-stripes">
+                        <rect x="0" y="325" width="75" height="6" rx="3" fill="#f2b8a2" opacity="0.55" />
+                        <rect x="160" y="325" width="75" height="6" rx="3" fill="#f2b8a2" opacity="0.55" />
+                        <rect x="320" y="325" width="75" height="6" rx="3" fill="#f2b8a2" opacity="0.55" />
+                        <rect x="480" y="325" width="75" height="6" rx="3" fill="#f2b8a2" opacity="0.55" />
+                        <rect x="640" y="325" width="75" height="6" rx="3" fill="#f2b8a2" opacity="0.55" />
+                        <rect x="800" y="325" width="75" height="6" rx="3" fill="#f2b8a2" opacity="0.55" />
+                        <rect x="960" y="325" width="75" height="6" rx="3" fill="#f2b8a2" opacity="0.55" />
+                    </g>
+
+                    <!-- Soft Ground Shadow under Bike -->
+                    <ellipse cx="400" cy="306" rx="195" ry="12" fill="#000" opacity="0.55" />
+
+                    <!-- REALISTIC MOTORCYCLE GROUP -->
+                    <g id="motorcycleGroup">
+                        <!-- Rear Wheel -->
+                        <g transform="translate(260, 250)">
+                            <g class="wheel-spin" id="rearWheel">
+                                <!-- Outer Rubber Tire -->
+                                <circle cx="0" cy="0" r="54" fill="url(#tireGrad)" stroke="#262c3a" stroke-width="2" />
+                                <!-- Tire Tread Marks -->
+                                <circle cx="0" cy="0" r="50" fill="none" stroke="#11151d" stroke-width="3"
+                                    stroke-dasharray="10 8" />
+                                <!-- Metallic Rim Lip -->
+                                <circle cx="0" cy="0" r="39" fill="#0a0c12" stroke="#ff4d79" stroke-width="3" />
+                                <!-- Alloy Multi-Spokes -->
+                                <g stroke="#94a3b8" stroke-width="3.5" stroke-linecap="round">
+                                    <line x1="0" y1="-37" x2="0" y2="37" />
+                                    <line x1="-37" y1="0" x2="37" y2="0" />
+                                    <line x1="-26" y1="-26" x2="26" y2="26" />
+                                    <line x1="26" y1="-26" x2="-26" y2="26" />
+                                    <line x1="-14" y1="-34" x2="14" y2="34" />
+                                    <line x1="14" y1="-34" x2="-14" y2="34" />
+                                </g>
+                                <!-- Rear Brake Disc -->
+                                <circle cx="0" cy="0" r="22" fill="url(#discGrad)" opacity="0.85" stroke="#475569"
+                                    stroke-width="1.5" />
+                                <circle cx="0" cy="0" r="14" fill="#1e293b" />
+                                <!-- Hub Nut -->
+                                <circle cx="0" cy="0" r="6" fill="#e2e8f0" />
+                            </g>
+                        </g>
+
+                        <!-- Front Wheel -->
+                        <g transform="translate(550, 250)">
+                            <g class="wheel-spin" id="frontWheel">
+                                <!-- Outer Rubber Tire -->
+                                <circle cx="0" cy="0" r="54" fill="url(#tireGrad)" stroke="#262c3a" stroke-width="2" />
+                                <circle cx="0" cy="0" r="50" fill="none" stroke="#11151d" stroke-width="3"
+                                    stroke-dasharray="10 8" />
+                                <!-- Rim with Rose-Red Pinstripe -->
+                                <circle cx="0" cy="0" r="39" fill="#0a0c12" stroke="#ff4d79" stroke-width="3" />
+                                <!-- Alloy Y-Spokes -->
+                                <g stroke="#cbd5e1" stroke-width="3" stroke-linecap="round">
+                                    <line x1="0" y1="-37" x2="0" y2="37" />
+                                    <line x1="-37" y1="0" x2="37" y2="0" />
+                                    <line x1="-26" y1="-26" x2="26" y2="26" />
+                                    <line x1="26" y1="-26" x2="-26" y2="26" />
+                                    <line x1="-14" y1="-34" x2="14" y2="34" />
+                                    <line x1="14" y1="-34" x2="-14" y2="34" />
+                                </g>
+                                <!-- Twin-Disc Front Brake Rotor -->
+                                <circle cx="0" cy="0" r="27" fill="url(#discGrad)" opacity="0.9" stroke="#334155"
+                                    stroke-width="2" />
+                                <circle cx="0" cy="0" r="18" fill="#0f172a" />
+                                <!-- Rotor Ventilation Holes -->
+                                <circle cx="22" cy="0" r="2" fill="#0f172a" />
+                                <circle cx="-22" cy="0" r="2" fill="#0f172a" />
+                                <circle cx="0" cy="22" r="2" fill="#0f172a" />
+                                <circle cx="0" cy="-22" r="2" fill="#0f172a" />
+                                <circle cx="15" cy="15" r="2" fill="#0f172a" />
+                                <circle cx="-15" cy="-15" r="2" fill="#0f172a" />
+                                <circle cx="0" cy="0" r="7" fill="#f8fafc" />
+                            </g>
+                            <!-- Stationary Front Brake Caliper -->
+                            <path d="M-29,-10 L-19,-22 L-10,-16 L-18,-2 Z" fill="#f43f5e" stroke="#881337"
+                                stroke-width="1" />
+                        </g>
+
+                        <!-- BIKE CHASSIS (Bounces / Vibrates on Rev) -->
+                        <g class="bike-chassis" id="bikeChassis">
+                            <!-- Headlight LED Beam -->
+                            <polygon id="headlightBeam" class="headlight-beam" points="560,162 800,110 800,265 560,185"
+                                fill="url(#beamGrad)" opacity="0.65" />
+
+                            <!-- Rear Swingarm -->
+                            <path d="M260,250 L368,236 L372,223 L260,242 Z" fill="url(#chromeGrad)" stroke="#1e293b"
+                                stroke-width="1.5" />
+
+                            <!-- Rear Monoshock Spring -->
+                            <line x1="342" y1="224" x2="362" y2="188" stroke="#ff4d79" stroke-width="7"
+                                stroke-dasharray="4 3" />
+
+                            <!-- Exhaust Headers & Dual Carbon-Tipped Muffler -->
+                            <path
+                                d="M445,232 C438,262 390,268 320,255 L235,236 L222,222 L290,235 L335,248 C395,258 430,250 434,226 Z"
+                                fill="url(#chromeGrad)" stroke="#1e293b" stroke-width="1.2" />
+                            <!-- Exhaust Muffler Canister -->
+                            <path d="M225,224 L318,243 L313,257 L218,236 Z" fill="#1e293b" stroke="#64748b"
+                                stroke-width="1.5" />
+                            <!-- Exhaust End Cap -->
+                            <ellipse cx="221" cy="230" rx="5" ry="7" fill="#090d16" stroke="#94a3b8" stroke-width="1.5"
+                                transform="rotate(-14 221 230)" />
+
+                            <!-- Detailed Engine Block & Radiator -->
+                            <path d="M352,202 L448,195 L460,238 L398,255 L348,240 Z" fill="url(#engineGrad)"
+                                stroke="#475569" stroke-width="1.5" />
+                            <!-- Engine Cooling Fins / Clutch Cover -->
+                            <circle cx="385" cy="232" r="14" fill="#334155" stroke="#94a3b8" stroke-width="1.5" />
+                            <circle cx="385" cy="232" r="8" fill="#0f172a" />
+                            <line x1="408" y1="205" x2="438" y2="205" stroke="#64748b" stroke-width="2" />
+                            <line x1="408" y1="212" x2="438" y2="212" stroke="#64748b" stroke-width="2" />
+                            <line x1="408" y1="219" x2="438" y2="219" stroke="#64748b" stroke-width="2" />
+
+                            <!-- Trellis Frame (Sporty Rose-Red Steel Tubes) -->
+                            <g stroke="#e11d48" stroke-width="4.5" stroke-linecap="round">
+                                <line x1="358" y1="196" x2="472" y2="156" />
+                                <line x1="365" y1="218" x2="480" y2="165" />
+                                <line x1="395" y1="184" x2="412" y2="206" />
+                                <line x1="432" y1="171" x2="446" y2="195" />
+                            </g>
+
+                            <!-- Front Upside-Down (USD) Gold Forks -->
+                            <line x1="504" y1="142" x2="550" y2="250" stroke="url(#goldFork)" stroke-width="10"
+                                stroke-linecap="round" />
+                            <line x1="504" y1="142" x2="550" y2="250" stroke="#e2e8f0" stroke-width="4"
+                                stroke-linecap="round" stroke-dasharray="0 65 55" />
+
+                            <!-- Front Fender -->
+                            <path d="M510,206 Q548,188 585,205 Q555,198 518,214 Z" fill="url(#tankGrad)" />
+
+                            <!-- Tail Section & Subframe -->
+                            <path d="M210,162 L338,182 L362,202 L262,188 Z" fill="#1e293b" />
+                            <path d="M202,154 L285,164 L322,180 L236,172 Z" fill="url(#tankGrad)" />
+
+                            <!-- Red LED Taillight & Glow -->
+                            <circle cx="204" cy="158" r="14" fill="url(#taillightGlow)" />
+                            <path d="M201,155 L214,158 L210,164 L199,161 Z" fill="#ff2a5f" />
+
+                            <!-- Split Rider & Pillion Seat -->
+                            <path d="M235,162 L310,168 L315,176 L232,170 Z" fill="#111827" stroke="#334155"
+                                stroke-width="1" />
+                            <path d="M312,176 C332,180 356,184 388,176 L392,166 C362,172 336,172 315,166 Z"
+                                fill="#0f172a" stroke="#334155" stroke-width="1" />
+
+                            <!-- Sculpted Metallic Fuel Tank -->
+                            <path d="M372,172 C384,132 456,120 502,152 L488,184 L388,184 Z" fill="url(#tankGrad)"
+                                stroke="#ff85a2" stroke-width="0.8" />
+                            <!-- Glossy Tank Specular Highlight -->
+                            <path d="M394,150 C422,131 464,134 484,150" fill="none" stroke="#fff" stroke-width="2.8"
+                                stroke-linecap="round" opacity="0.45" />
+                            <!-- Tank Shroud & Winglet -->
+                            <path d="M448,158 L516,174 L486,204 L436,192 Z" fill="#0f172a" stroke="#ff4d79"
+                                stroke-width="1.2" />
+
+                            <!-- Streetfighter Headlight Assembly -->
+                            <path d="M510,148 L556,160 L562,176 L538,192 L512,176 Z" fill="#1e293b" stroke="#475569"
+                                stroke-width="1.5" />
+                            <!-- Glowing LED DRL & Projector -->
+                            <path d="M542,162 L560,168 L558,178 L538,174 Z" fill="#fffbeb" />
+
+                            <!-- Clip-on Handlebars & Mirror -->
+                            <path d="M492,138 L470,126 L462,131 L486,144 Z" fill="#334155" />
+                            <line x1="484" y1="132" x2="496" y2="108" stroke="#94a3b8" stroke-width="2.5" />
+                            <ellipse cx="498" cy="105" rx="10" ry="6" fill="#1e293b" stroke="#cbd5e1"
+                                stroke-width="1.5" />
+
+                            <!-- ROMANTIC COUPLE RIDING TOGETHER ("Mera Jaanu" & "Shona") -->
+                            <g id="coupleGroup" style="cursor: pointer;">
+                                <!-- Ambient Drifting Mini Hearts behind the Couple -->
+                                <text x="236" y="88" font-size="13" class="drift-heart">❤️</text>
+                                <text x="214" y="112" font-size="11" class="drift-heart drift-heart-delay">💖</text>
+
+                                <!-- MERA JAANU (Rider / Driving in Sleek Dark Jacket & Helmet) -->
+                                <g id="jaanuRider">
+                                    <!-- Leg & Boot on Footpeg -->
+                                    <path d="M352,174 L394,204 L392,232 L374,230 L376,208 L342,186 Z" fill="#0f172a"
+                                        stroke="#334155" stroke-width="1" />
+                                    <path d="M372,228 L402,234 L398,242 L368,236 Z" fill="#1e293b" />
+
+                                    <!-- Dark Riding Jacket Torso (Leaning slightly forward) -->
+                                    <path d="M342,172 C348,142 372,118 408,118 C422,124 432,140 426,158 L384,180 Z"
+                                        fill="url(#jacketGrad)" stroke="#475569" stroke-width="1" />
+                                    <!-- Jacket Accent Highlight -->
+                                    <path d="M378,125 L414,132" stroke="#f2b8a2" stroke-width="1.6"
+                                        stroke-linecap="round" opacity="0.5" />
+
+                                    <!-- Reaching Arm Holding Clip-On Handlebar -->
+                                    <path d="M402,126 L444,138 L472,130 L470,139 L442,149 L398,139 Z" fill="#1e293b"
+                                        stroke="#475569" stroke-width="1" />
+                                    <!-- Riding Glove -->
+                                    <ellipse cx="472" cy="133" rx="6" ry="4.5" fill="#090d16" />
+
+                                    <!-- Sleek Full-Face Helmet & Tinted Visor -->
+                                    <g transform="translate(410, 86)">
+                                        <path
+                                            d="M-4,24 C-6,6 10,-6 28,-4 C42,-2 48,10 46,24 C44,32 34,34 18,34 C4,34 -2,30 -4,24 Z"
+                                            fill="#111827" stroke="#94a3b8" stroke-width="1.2" />
+                                        <!-- Metallic Rose-Red Helmet Stripe -->
+                                        <path d="M6,2 C18,-2 32,0 40,8" fill="none" stroke="#ff4d79" stroke-width="3"
+                                            stroke-linecap="round" />
+                                        <!-- Glossy Visor -->
+                                        <path d="M24,8 L45,10 C47,16 45,22 39,24 L22,22 C20,16 20,10 24,8 Z"
+                                            fill="url(#visorGrad)" stroke="#38bdf8" stroke-width="0.8" />
+                                        <!-- Visor Specular Glint -->
+                                        <line x1="27" y1="11" x2="38" y2="12" stroke="#fff" stroke-width="1.5"
+                                            stroke-linecap="round" opacity="0.75" />
+                                    </g>
+                                </g>
+
+                                <!-- SHONA (Pillion Rider Hugging Mera Jaanu's Waist) -->
+                                <g id="shonaRider">
+                                    <!-- Flowing Dupatta / Rose Scarf Fluttering in the Wind -->
+                                    <path class="flowing-scarf"
+                                        d="M318,128 Q266,118 214,136 Q182,148 158,136 Q192,162 246,152 Q290,144 324,142 Z"
+                                        fill="url(#dupattaGrad)" />
+                                    <path class="flowing-scarf" d="M314,134 Q264,136 220,154 Q268,158 316,144 Z"
+                                        fill="#ff85a2" opacity="0.65" />
+
+                                    <!-- Flowing Hair in the Wind -->
+                                    <path class="flowing-hair"
+                                        d="M336,92 C310,94 276,102 252,120 C272,118 302,114 334,116 Z" fill="#1b1021" />
+                                    <path class="flowing-hair"
+                                        d="M338,100 C312,108 282,122 260,136 C288,134 316,126 340,122 Z"
+                                        fill="#2d1730" />
+
+                                    <!-- Pillion Leg on Rear Footpeg -->
+                                    <path d="M294,168 L322,202 L322,226 L306,226 L306,204 L282,176 Z" fill="#1e293b" />
+
+                                    <!-- Shona's Torso (Leaning warmly against Mera Jaanu) -->
+                                    <path d="M286,166 C296,138 320,118 344,122 C356,128 360,148 348,170 L300,174 Z"
+                                        fill="url(#shonaTopGrad)" stroke="#fda4af" stroke-width="0.9" />
+
+                                    <!-- Shona's Head & Gentle Smile (Resting close to Mera Jaanu) -->
+                                    <circle cx="348" cy="100" r="14.5" fill="#fde2cc" />
+                                    <!-- Hair Crown & Bangs -->
+                                    <path d="M333,102 C332,84 352,80 362,92 C356,90 344,92 338,102 Z" fill="#1b1021" />
+                                    <!-- Soft Closed-Eye Happy Smile -->
+                                    <path d="M352,99 Q355,96 358,99" fill="none" stroke="#475569" stroke-width="1.3"
+                                        stroke-linecap="round" />
+                                    <ellipse cx="355" cy="103" rx="2.6" ry="1.5" fill="#ff85a2" opacity="0.55" />
+                                    <path d="M355,107 Q358,109.5 360,107" fill="none" stroke="#e11d48"
+                                        stroke-width="1.2" stroke-linecap="round" />
+
+                                    <!-- Shona's Arm Wrapping Around & Hugging Mera Jaanu's Waist -->
+                                    <path
+                                        d="M334,132 C348,146 368,154 388,156 C392,156 394,164 386,165 C362,164 342,156 326,142 Z"
+                                        fill="#ff85a2" stroke="#fda4af" stroke-width="0.8" />
+                                    <!-- Tiny Hand Holding Tight -->
+                                    <circle cx="388" cy="160" r="4" fill="#fde2cc" />
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                </svg>
+
+                <!-- Tiny Caption Pill -->
+                <div
+                    class="absolute top-3 left-3 sm:top-4 sm:left-4 bg-black/40 backdrop-blur-md border border-white/10 rounded-full px-3 py-1 text-xs text-roseGold font-semibold">
+                    🏍️ Mera Jaanu & Shona
+                </div>
+            </div>
+
+            <!-- Interactive Controls Under the Bike -->
+            <div class="flex flex-wrap items-center justify-center gap-4 mt-7">
+                <button id="revBtn"
+                    class="glow-btn text-white font-bold px-6 sm:px-8 py-3 rounded-full text-sm sm:text-base flex items-center gap-2 cursor-pointer">
+                    <span>🔥</span> Rev the Engine!
+                </button>
+                <button id="kissBtn"
+                    class="glass-card text-roseGold font-bold px-6 sm:px-8 py-3 rounded-full text-sm sm:text-base flex items-center gap-2 hover:text-white cursor-pointer">
+                    <span>💋</span> Hold Tight & Kiss
+                </button>
+            </div>
+        </section>
+
+        <!-- ANIMATED STICKER STRIP (Bike, Chocolates, Flowers, Kisses, Heart, Video Call) -->
+        <section class="w-full max-w-4xl mx-auto px-4 pt-4 pb-6">
+            <div
+                class="glass-card rounded-full py-3.5 px-5 sm:px-8 flex flex-wrap items-center justify-center gap-5 sm:gap-9 text-2xl sm:text-3xl select-none">
+                <span class="float-slow bike-sway" title="Our Bike Rides">🏍️</span>
+                <span class="float-slow float-delay-1" title="Sweet Chocolates">🍫</span>
+                <span class="float-slow float-delay-2" title="Flowers for You">🌹</span>
+                <span class="float-slow float-delay-3 kiss-float" title="Endless Kisses">💋</span>
+                <span class="float-slow float-delay-4 heartbeat" title="All My Heart">❤️</span>
+                <span class="float-slow float-delay-5 flex items-center text-xl sm:text-2xl gap-0.5"
+                    title="Two Lovers on a Video Call">💑📱</span>
+            </div>
+        </section>
+
+        <!-- OUR LOVE STORY TIMELINE / 6 MILESTONE CARDS (Cat Removed Here) -->
+        <section class="w-full max-w-6xl mx-auto px-4 py-12 sm:py-16">
+            <div class="text-center mb-12">
+                <h2 class="font-script text-4xl sm:text-6xl text-roseGold mb-2">Our Little Love Story</h2>
+                <p class="text-pink-100/75 text-sm sm:text-base max-w-xl mx-auto">
+                    Every chapter with you is my favourite memory, Mera Jaanu...
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                <!-- Card 1: Our First Date -->
+                <article class="glass-card rounded-3xl p-7 flex flex-col items-center text-center group">
+                    <div
+                        class="w-20 h-20 rounded-2xl bg-gradient-to-br from-rose-300/25 to-pink-400/20 flex items-center justify-center mb-5 border border-white/10 text-4xl float-slow">
+                        🌹
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-roseGold mb-3">Our First Date</h3>
+                    <p class="text-pink-50/85 text-sm sm:text-base leading-relaxed">
+                        Nervous smiles, warm hearts, and the moment I knew you were someone truly special. 💐💖
+                    </p>
+                </article>
+
+                <!-- Card 2: First "I Love You" -->
+                <article
+                    class="glass-card rounded-3xl p-7 flex flex-col items-center text-center group border-blush/35">
+                    <div
+                        class="w-20 h-20 rounded-2xl bg-gradient-to-br from-blush/30 to-rose-500/20 flex items-center justify-center mb-5 border border-blush/30 text-4xl heartbeat">
+                        💓
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-blush mb-3">First "I Love You"</h3>
+                    <p class="text-pink-50/85 text-sm sm:text-base leading-relaxed">
+                        Three little words that made the whole world pause and filled my heart with sparkles. ✨❤️
+                    </p>
+                </article>
+
+                <!-- Card 3: First Kiss -->
+                <article class="glass-card rounded-3xl p-7 flex flex-col items-center text-center group">
+                    <div
+                        class="w-20 h-20 rounded-2xl bg-gradient-to-br from-pink-400/25 to-fuchsia-400/20 flex items-center justify-center mb-5 border border-white/10 text-4xl kiss-float">
+                        💋
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-roseGold mb-3">First Kiss</h3>
+                    <p class="text-pink-50/85 text-sm sm:text-base leading-relaxed">
+                        Time stood still, butterflies went crazy, and I never wanted that moment to end. 😘💞
+                    </p>
+                </article>
+
+                <!-- Card 4: Our Secret Meetups -->
+                <article class="glass-card rounded-3xl p-7 flex flex-col items-center text-center group">
+                    <div
+                        class="w-20 h-20 rounded-2xl bg-gradient-to-br from-rose-400/20 to-purple-400/20 flex items-center justify-center mb-5 border border-white/10 text-4xl bike-sway">
+                        🏍️
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-roseGold mb-3">Our Secret Meetups</h3>
+                    <p class="text-pink-50/85 text-sm sm:text-base leading-relaxed">
+                        Stolen moments, sneaky smiles, and rushing just to hold your hand for a little while. 🤫❤️
+                    </p>
+                </article>
+
+                <!-- Card 5: Our Late-Night Calls (Animated Video Call Illustration) -->
+                <article class="glass-card rounded-3xl p-7 flex flex-col items-center text-center group">
+                    <div
+                        class="w-24 h-20 rounded-2xl bg-gradient-to-br from-indigo-400/25 to-pink-400/20 flex items-center justify-center mb-5 border border-white/15 relative overflow-hidden">
+                        <!-- Mini Animated Phone / Video Call SVG -->
+                        <svg viewBox="0 0 80 64" class="w-20 h-16">
+                            <!-- Phone Frame -->
+                            <rect x="16" y="4" width="48" height="56" rx="8" fill="#14132b" stroke="#f2b8a2"
+                                stroke-width="2" />
+                            <!-- Screen Background -->
+                            <rect x="20" y="9" width="40" height="44" rx="4" fill="#2d1b46" />
+                            <!-- Floating Love Heart Inside Call -->
+                            <text x="40" y="25" text-anchor="middle" font-size="11" class="heartbeat">❤️</text>
+                            <!-- Two Lovers Silhouettes / Avatars -->
+                            <circle cx="31" cy="36" r="6" fill="#ff9ebb" />
+                            <path d="M23,49 C23,43 39,43 39,49" fill="#ff7597" />
+                            <circle cx="49" cy="36" r="6" fill="#fde68a" />
+                            <path d="M41,49 C41,43 57,43 57,49" fill="#60a5fa" />
+                            <!-- Tiny Green Live Dot -->
+                            <circle cx="55" cy="13" r="2.5" fill="#4ade80" class="animate-pulse" />
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-roseGold mb-3">Our Late-Night Calls</h3>
+                    <p class="text-pink-50/85 text-sm sm:text-base leading-relaxed">
+                        Hours flying by on video calls, sleepy whispers, and falling asleep with your face on my screen.
+                        📱💑🌙
+                    </p>
+                </article>
+
+                <!-- Card 6: Our Endless Wait -->
+                <article class="glass-card rounded-3xl p-7 flex flex-col items-center text-center group">
+                    <div
+                        class="w-20 h-20 rounded-2xl bg-gradient-to-br from-amber-300/20 to-rose-300/20 flex items-center justify-center mb-5 border border-white/10 text-3xl float-slow flex items-center gap-1">
+                        🍫<span>🌸</span>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-roseGold mb-3">Our Endless Wait</h3>
+                    <p class="text-pink-50/85 text-sm sm:text-base leading-relaxed">
+                        Counting down every second just to see each other again—with chocolates, flowers, and the
+                        tightest hug. ⏳💞
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <!-- INTERACTIVE "I LOVE YOU" FINALE SECTION -->
+        <section class="w-full max-w-3xl mx-auto px-4 pt-6 pb-24 flex flex-col items-center text-center">
+            <button id="surpriseBtn"
+                class="glow-btn text-white font-bold text-base sm:text-lg px-8 sm:px-10 py-4 rounded-full shadow-2xl flex items-center gap-3 cursor-pointer">
+                <span>Click for a Surprise, Mera Jaanu</span>
+                <span>💌</span>
+            </button>
+
+            <!-- Hidden Love Letter Card Revealed on Click -->
+            <div id="loveLetter"
+                class="hidden glass-card rounded-3xl p-7 sm:p-10 mt-8 max-w-xl w-full text-center border-blush/40">
+                <div class="text-4xl mb-4 heartbeat">💖</div>
+                <h3 class="font-script text-4xl sm:text-5xl text-roseGold mb-4">I Love You Mera Jaanu</h3>
+                <p class="text-pink-50/90 text-sm sm:text-base leading-relaxed mb-6">
+                    From our first date to every late-night call, every secret meetup, and every endless wait to see
+                    you—you are my favorite person in the whole world. Here’s to a lifetime of bike rides, chocolates,
+                    flowers, kisses, and loving you more every single day. ❤️
+                </p>
+                <p class="font-serif italic text-blush text-lg mb-6">
+                    Forever yours,<br>Shona 💋
+                </p>
+                <button id="replayBurstBtn" type="button"
+                    class="glow-btn text-white font-semibold px-6 py-2.5 rounded-full text-sm cursor-pointer">
+                    Send More Hearts ✨
+                </button>
+            </div>
+        </section>
+
+        <!-- Subtle Footer -->
+        <footer class="w-full text-center py-6 pb-28 sm:pb-10 text-xs text-pink-100/45 border-t border-white/5">
+            Made with endless love by Shona for Mera Jaanu ❤️
+        </footer>
+    </main>
+
+    <script>
+        // ==========================================
+        // 0. Full-Song Ehsaas Audio Corner Pill
+        // ==========================================
+        const ehsaasAudio = document.getElementById('ehsaasAudio');
+        const musicPillBtn = document.getElementById('musicPillBtn');
+        const vinylIcon = document.getElementById('vinylIcon');
+        const eqBars = document.getElementById('eqBars');
+        const pillIcon = document.getElementById('pillIcon');
+
+        function updatePlayerUI(isPlaying) {
+            vinylIcon.classList.toggle('active', isPlaying);
+            eqBars.classList.toggle('active', isPlaying);
+            musicPillBtn.setAttribute('aria-pressed', String(isPlaying));
+            pillIcon.textContent = isPlaying ? '⏸' : '▶';
+        }
+
+        function toggleEhsaasAudio() {
+            if (!ehsaasAudio) return;
+            if (ehsaasAudio.paused) {
+                ehsaasAudio.play().then(() => {
+                    updatePlayerUI(true);
+                }).catch(() => {
+                    // File not found in preview sandbox or autoplay blocked
+                    updatePlayerUI(false);
+                });
+            } else {
+                ehsaasAudio.pause();
+                updatePlayerUI(false);
+            }
+        }
+
+        if (musicPillBtn) {
+            musicPillBtn.addEventListener('click', toggleEhsaasAudio);
+        }
+
+        if (ehsaasAudio) {
+            ehsaasAudio.addEventListener('play', () => updatePlayerUI(true));
+            ehsaasAudio.addEventListener('pause', () => updatePlayerUI(false));
+        }
+
+        // ==========================================
+        // 1. Twinkling Starfield Generator
+        // ==========================================
+        const starfield = document.getElementById('starfield');
+        const starCount = 95;
+        for (let i = 0; i < starCount; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            const size = Math.random() * 2.6 + 1;
+            star.style.width = `${size}px`;
+            star.style.height = `${size}px`;
+            star.style.left = `${Math.random() * 100}vw`;
+            star.style.top = `${Math.random() * 88}vh`;
+            star.style.setProperty('--duration', `${Math.random() * 3 + 2}s`);
+            star.style.setProperty('--opacity', `${Math.random() * 0.7 + 0.25}`);
+            starfield.appendChild(star);
+        }
+
+        // ==========================================
+        // 1.5 Landing Gate ("Click to Open") Transition
+        // ==========================================
+        const landingGate = document.getElementById('landingGate');
+        const openSiteBtn = document.getElementById('openSiteBtn');
+
+        openSiteBtn.addEventListener('click', () => {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            playChime();
+            // Auto-start Ehsaas when Mera Jaanu opens the landing gate
+            if (ehsaasAudio && ehsaasAudio.paused) {
+                ehsaasAudio.play().then(() => updatePlayerUI(true)).catch(() => { });
+            }
+            // Heart burst from center
+            const cx = window.innerWidth / 2;
+            const cy = window.innerHeight / 2;
+            const burstEmojis = ['❤️', '💖', '🌹', '💋', '🍫', '✨', '💕'];
+            for (let i = 0; i < 30; i++) {
+                spawnParticle(
+                    cx,
+                    cy,
+                    burstEmojis[i % burstEmojis.length],
+                    Math.random() * 420 - 210,
+                    Math.random() * 380 - 220,
+                    1100 + Math.random() * 500,
+                    1 + Math.random() * 0.6
+                );
+            }
+            landingGate.classList.add('opened');
+            document.body.classList.remove('overflow-hidden');
+            setTimeout(() => {
+                landingGate.style.display = 'none';
+            }, 900);
+        });
+
+        // ==========================================
+        // 3. Subtle Interactive Sound Effects (Web Audio API)
+        // ==========================================
+        let soundEnabled = true;
+        let audioCtx = null;
+
+        function playChime() {
+            if (!soundEnabled || !audioCtx) return;
+            const now = audioCtx.currentTime;
+            [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, now + i * 0.08);
+                gain.gain.setValueAtTime(0.06, now + i * 0.08);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.45);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now + i * 0.08);
+                osc.stop(now + i * 0.08 + 0.5);
+            });
+        }
+
+        function playRevSound() {
+            if (!soundEnabled || !audioCtx) return;
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(65, now);
+            osc.frequency.exponentialRampToValueAtTime(175, now + 0.35);
+            osc.frequency.exponentialRampToValueAtTime(75, now + 0.85);
+            gain.gain.setValueAtTime(0.035, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.9);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.95);
+        }
+
+        // ==========================================
+        // 4. Particle Spawner Helper
+        // ==========================================
+        function spawnParticle(x, y, emoji, vx, vy, duration = 1200, scale = 1) {
+            const el = document.createElement('div');
+            el.className = 'particle';
+            el.textContent = emoji;
+            el.style.left = `${x}px`;
+            el.style.top = `${y}px`;
+            el.style.fontSize = `${18 * scale}px`;
+            document.body.appendChild(el);
+
+            const anim = el.animate([
+                { transform: 'translate(0, 0) scale(0.8) rotate(0deg)', opacity: 1 },
+                { transform: `translate(${vx}px, ${vy}px) scale(1.25) rotate(${Math.random() * 60 - 30}deg)`, opacity: 0 }
+            ], {
+                duration,
+                easing: 'cubic-bezier(0.22, 1, 0.36, 1)'
+            });
+
+            anim.onfinish = () => el.remove();
+        }
+
+        // ==========================================
+        // 5. "Rev the Engine!" Interaction
+        // ==========================================
+        const revBtn = document.getElementById('revBtn');
+        const rearWheel = document.getElementById('rearWheel');
+        const frontWheel = document.getElementById('frontWheel');
+        const bikeChassis = document.getElementById('bikeChassis');
+        const roadStripes = document.getElementById('roadStripes');
+        const cityLayer = document.getElementById('cityLayer');
+        const headlightBeam = document.getElementById('headlightBeam');
+        const sceneSvg = document.getElementById('sceneSvg');
+
+        let revTimeout = null;
+        revBtn.addEventListener('click', () => {
+            playRevSound();
+            rearWheel.classList.add('revving');
+            frontWheel.classList.add('revving');
+            bikeChassis.classList.add('revving');
+            roadStripes.classList.add('fast');
+            cityLayer.classList.add('fast');
+            headlightBeam.classList.add('flare');
+
+            // Spawn heart exhaust puffs from near the muffler
+            const rect = sceneSvg.getBoundingClientRect();
+            const exhaustX = rect.left + rect.width * 0.25;
+            const exhaustY = rect.top + rect.height * 0.66;
+            const emojis = ['💨', '❤️', '✨', '💖'];
+            for (let i = 0; i < 12; i++) {
+                setTimeout(() => {
+                    spawnParticle(
+                        exhaustX + Math.random() * 10,
+                        exhaustY + Math.random() * 10,
+                        emojis[Math.floor(Math.random() * emojis.length)],
+                        -Math.random() * 140 - 40,
+                        -Math.random() * 70 - 10,
+                        1000 + Math.random() * 400,
+                        0.9 + Math.random() * 0.5
+                    );
+                }, i * 55);
+            }
+
+            clearTimeout(revTimeout);
+            revTimeout = setTimeout(() => {
+                rearWheel.classList.remove('revving');
+                frontWheel.classList.remove('revving');
+                bikeChassis.classList.remove('revving');
+                roadStripes.classList.remove('fast');
+                cityLayer.classList.remove('fast');
+                headlightBeam.classList.remove('flare');
+            }, 1400);
+        });
+
+        // ==========================================
+        // 6. "Hold Tight & Kiss 💋" Interaction
+        // ==========================================
+        const kissBtn = document.getElementById('kissBtn');
+        const coupleGroup = document.getElementById('coupleGroup');
+        const shonaRider = document.getElementById('shonaRider');
+        let kissTimeout = null;
+
+        function holdTightAndKiss() {
+            playChime();
+            shonaRider.classList.add('hold-tight');
+
+            const rect = coupleGroup.getBoundingClientRect();
+            const cx = rect.left + rect.width * 0.62;
+            const cy = rect.top + rect.height * 0.18;
+            const loveEmojis = ['💋', '❤️', '💖', '💕', '✨', '😘'];
+            for (let i = 0; i < 14; i++) {
+                setTimeout(() => {
+                    spawnParticle(
+                        cx + (Math.random() * 54 - 27),
+                        cy + (Math.random() * 20 - 10),
+                        loveEmojis[i % loveEmojis.length],
+                        Math.random() * 120 - 60,
+                        -Math.random() * 115 - 45,
+                        1300 + Math.random() * 450,
+                        0.95 + Math.random() * 0.45
+                    );
+                }, i * 45);
+            }
+
+            clearTimeout(kissTimeout);
+            kissTimeout = setTimeout(() => {
+                shonaRider.classList.remove('hold-tight');
+            }, 1700);
+        }
+
+        kissBtn.addEventListener('click', holdTightAndKiss);
+        coupleGroup.addEventListener('click', holdTightAndKiss);
+
+        // ==========================================
+        // 7. Heart Confetti Burst & Love Letter Reveal
+        // ==========================================
+        const surpriseBtn = document.getElementById('surpriseBtn');
+        const loveLetter = document.getElementById('loveLetter');
+        const replayBurstBtn = document.getElementById('replayBurstBtn');
+
+        function launchHeartConfetti() {
+            playChime();
+            const symbols = ['❤️', '💖', '🌹', '💋', '🍫', '✨', '💕'];
+            const w = window.innerWidth;
+            const h = window.innerHeight;
+            for (let i = 0; i < 42; i++) {
+                setTimeout(() => {
+                    spawnParticle(
+                        Math.random() * w,
+                        h * 0.72 + Math.random() * 80,
+                        symbols[Math.floor(Math.random() * symbols.length)],
+                        Math.random() * 240 - 120,
+                        -Math.random() * (h * 0.75) - 120,
+                        1800 + Math.random() * 1200,
+                        1 + Math.random() * 0.8
+                    );
+                }, i * 35);
+            }
+        }
+
+        if (surpriseBtn && loveLetter) {
+            surpriseBtn.addEventListener('click', () => {
+                launchHeartConfetti();
+                loveLetter.classList.remove('hidden');
+                loveLetter.classList.add('letter-reveal');
+                surpriseBtn.style.display = 'none';
+                setTimeout(() => {
+                    loveLetter.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }, 250);
+            });
+        }
+
+        if (replayBurstBtn) {
+            replayBurstBtn.addEventListener('click', launchHeartConfetti);
+        }
+    </script>
+</body>
+
+</html>
